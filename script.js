@@ -33,12 +33,28 @@
     statusEl.innerHTML = html;
   }
 
+  const businessAddressInput = form.querySelector('[name="business_address"]');
+  if (businessAddressInput) {
+    businessAddressInput.addEventListener("input", function () {
+      businessAddressInput.setCustomValidity("");
+    });
+  }
+
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const honeypot = form.querySelector('[name="botcheck"]');
     if (honeypot && honeypot.checked) {
       return;
+    }
+
+    if (businessAddressInput) {
+      businessAddressInput.value = String(businessAddressInput.value || "").trim();
+      if (!businessAddressInput.value) {
+        businessAddressInput.setCustomValidity("Please enter the business address.");
+      } else {
+        businessAddressInput.setCustomValidity("");
+      }
     }
 
     if (!form.checkValidity()) {
@@ -56,7 +72,7 @@
       name: String(formData.get("name") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       phone: String(formData.get("phone") || "").trim(),
-      city: String(formData.get("city") || "").trim(),
+      business_address: String(formData.get("business_address") || "").trim(),
       venue_type: String(formData.get("venue_type") || "").trim(),
       notes: String(formData.get("notes") || "").trim(),
     };
