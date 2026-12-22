@@ -22,7 +22,7 @@ Then open `http://localhost:4173`.
 npm test
 ```
 
-The test script checks that the required files exist, that `images/vending-machine.jpg` is a valid non-empty JPEG, that the Web3Forms access key is present, and that restricted terms do not appear in the site files.
+The test script checks that the required files exist, that `images/vending-machine.jpg` is a valid non-empty JPEG, that `images/bosstrades-logo.png` and `images/favicon.png` exist and are referenced in `index.html`, that the Web3Forms access key is present, and that restricted terms do not appear in the site files.
 
 ## Deploy
 
