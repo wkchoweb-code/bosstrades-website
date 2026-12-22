@@ -268,27 +268,27 @@
                 <input id="email" name="email" type="email" required autocomplete="email">
               </div>
             </div>
+            <div class="field">
+              <label for="business-address">Business Address <span aria-hidden="true">*</span></label>
+              <input id="business-address" name="business_address" type="text" required autocomplete="street-address" placeholder="123 Main St, Elkridge, MD 21075">
+            </div>
             <div class="field-row">
               <div class="field">
                 <label for="phone">Phone</label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel">
               </div>
               <div class="field">
-                <label for="city">City / Area</label>
-                <input id="city" name="city" type="text" placeholder="Elkridge, MD" autocomplete="address-level2">
+                <label for="venue-type">Venue Type</label>
+                <select id="venue-type" name="venue_type">
+                  <option value="">Select a venue type</option>
+                  <option>Restaurant / Café</option>
+                  <option>Family Entertainment / Arcade</option>
+                  <option>Laundromat / Car Wash</option>
+                  <option>Retail / Shopping Center</option>
+                  <option>Sports / Recreation Facility</option>
+                  <option>Other</option>
+                </select>
               </div>
-            </div>
-            <div class="field">
-              <label for="venue-type">Venue Type</label>
-              <select id="venue-type" name="venue_type">
-                <option value="">Select a venue type</option>
-                <option>Restaurant / Café</option>
-                <option>Family Entertainment / Arcade</option>
-                <option>Laundromat / Car Wash</option>
-                <option>Retail / Shopping Center</option>
-                <option>Sports / Recreation Facility</option>
-                <option>Other</option>
-              </select>
             </div>
             <div class="field">
               <label for="notes">Notes / Preferred Time to Connect</label>

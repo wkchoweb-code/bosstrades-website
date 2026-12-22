@@ -504,6 +504,10 @@ a.nav-cta {
   gap: 1rem;
 }
 
+.field-row .field {
+  margin-bottom: 0;
+}
+
 label {
   display: block;
   font-weight: 700;

@@ -127,6 +127,39 @@ if (exists("index.html")) {
   if (!html.includes("images/vending-machine.jpg")) {
     errors.push("Hero image path images/vending-machine.jpg is missing");
   }
+  if (!/<label\b[^>]*\bfor=["']business-address["'][^>]*>[\s\S]*?Business Address/i.test(html)) {
+    errors.push("Business Address label is missing");
+  }
+  if (!/<input\b[^>]*\bid=["']business-address["'][^>]*>/i.test(html)) {
+    errors.push("Business Address input #business-address is missing");
+  } else {
+    const addressInput = html.match(/<input\b[^>]*\bid=["']business-address["'][^>]*>/i)[0];
+    if (!/\bname=["']business_address["']/.test(addressInput)) {
+      errors.push('Business Address input must use name="business_address"');
+    }
+    if (!/\brequired\b/.test(addressInput)) {
+      errors.push("Business Address input must be required");
+    }
+    if (!/\bautocomplete=["']street-address["']/.test(addressInput)) {
+      errors.push('Business Address input must use autocomplete="street-address"');
+    }
+    if (!/\bplaceholder=["']123 Main St, Elkridge, MD 21075["']/.test(addressInput)) {
+      errors.push("Business Address input is missing the expected placeholder");
+    }
+  }
+  if (/\bname=["']city["']/.test(html) || /\bid=["']city["']/.test(html)) {
+    errors.push("City / Area field should be replaced by Business Address");
+  }
+}
+
+if (exists("script.js")) {
+  const js = read("script.js");
+  if (!/\bbusiness_address\b/.test(js)) {
+    errors.push("script.js must validate and submit business_address");
+  }
+  if (/\bcity\s*:/.test(js) || /formData\.get\(\s*["']city["']\s*\)/.test(js)) {
+    errors.push("script.js should submit business_address instead of city");
+  }
 }
 
 if (exists("styles.css")) {
