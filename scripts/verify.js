@@ -10,6 +10,8 @@ const requiredFiles = [
   "styles.css",
   "script.js",
   "images/vending-machine.jpg",
+  "images/bosstrades-logo.png",
+  "images/favicon.png",
 ];
 
 const forbiddenTerms = [
@@ -57,6 +59,35 @@ if (exists("images/vending-machine.jpg")) {
     errors.push("images/vending-machine.jpg is not a valid JPEG");
   }
 }
+
+function checkPng(relPath) {
+  if (!exists(relPath)) {
+    return;
+  }
+  const imagePath = path.join(root, relPath);
+  const stat = fs.statSync(imagePath);
+  const buf = fs.readFileSync(imagePath);
+  const isPng =
+    buf.length >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a;
+
+  if (stat.size <= 0) {
+    errors.push(relPath + " is empty");
+  }
+  if (!isPng) {
+    errors.push(relPath + " is not a valid PNG");
+  }
+}
+
+checkPng("images/bosstrades-logo.png");
+checkPng("images/favicon.png");
 
 const textFiles = ["index.html", "styles.css", "script.js", "README.md", "package.json"].filter(exists);
 const combined = textFiles.map(read).join("\n");
@@ -127,6 +158,20 @@ if (exists("index.html")) {
   if (!html.includes("images/vending-machine.jpg")) {
     errors.push("Hero image path images/vending-machine.jpg is missing");
   }
+  if (!html.includes("images/bosstrades-logo.png")) {
+    errors.push("Logo path images/bosstrades-logo.png is missing from index.html");
+  }
+  if (!html.includes("images/favicon.png")) {
+    errors.push("Favicon path images/favicon.png is missing from index.html");
+  }
+  if (!/<link\b[^>]*\brel=["']icon["'][^>]*\bhref=["']images\/favicon\.png["'][^>]*>/i.test(html) &&
+      !/<link\b[^>]*\bhref=["']images\/favicon\.png["'][^>]*\brel=["']icon["'][^>]*>/i.test(html)) {
+    errors.push('index.html must include <link rel="icon" href="images/favicon.png">');
+  }
+  if (!/<link\b[^>]*\brel=["']apple-touch-icon["'][^>]*\bhref=["']images\/favicon\.png["'][^>]*>/i.test(html) &&
+      !/<link\b[^>]*\bhref=["']images\/favicon\.png["'][^>]*\brel=["']apple-touch-icon["'][^>]*>/i.test(html)) {
+    errors.push('index.html must include <link rel="apple-touch-icon" href="images/favicon.png">');
+  }
   if (!/<label\b[^>]*\bfor=["']business-address["'][^>]*>[\s\S]*?Business Address/i.test(html)) {
     errors.push("Business Address label is missing");
   }
@@ -181,4 +226,4 @@ if (errors.length) {
 }
 
 console.log("Verification passed.");
-console.log("Checked files, JPEG image, Web3Forms key, contact-card isolation, and forbidden terms.");
+console.log("Checked files, JPEG image, logo and favicon PNGs, Web3Forms key, contact-card isolation, and forbidden terms.");

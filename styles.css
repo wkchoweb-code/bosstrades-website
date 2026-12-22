@@ -112,34 +112,15 @@ p {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   text-decoration: none;
   color: var(--navy);
+  flex-shrink: 0;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--bg-alt);
-  color: var(--blue);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-text strong {
-  font-size: 1rem;
-}
-
-.brand-text span {
-  color: var(--muted);
-  font-size: 0.82rem;
+.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .site-nav {
@@ -596,10 +577,25 @@ textarea:focus {
   padding: 2.4rem 0;
 }
 
-.site-footer strong {
+.footer-brand p:first-of-type {
   color: var(--white);
-  display: block;
+  font-weight: 700;
   margin-bottom: 0.35rem;
+}
+
+.footer-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-bottom: 0.85rem;
+}
+
+.footer-logo {
+  display: block;
+  height: 42px;
+  width: auto;
 }
 
 .footer-inner {
@@ -629,6 +625,10 @@ textarea:focus {
 }
 
 @media (max-width: 760px) {
+  .brand-logo {
+    height: 44px;
+  }
+
   .nav-toggle {
     display: flex;
   }
